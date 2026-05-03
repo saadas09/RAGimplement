@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG System</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="orb orb-a" aria-hidden="true"></div>
+      <div class="orb orb-b" aria-hidden="true"></div>
+      <div class="noise" aria-hidden="true"></div>
+    </div>
+
+    <main class="shell">
+      <section class="card" aria-label="RAG System">
+        <header class="header">
+          <div class="brand">
+            <div class="badge" aria-hidden="true"></div>
+            <div>
+              <h1>RAG System</h1>
+              <p class="sub">Upload one or more documents, then ask questions. Answers stay grounded in them.</p>
+            </div>
+          </div>
+          <div class="right">
+            <span class="pill" id="status">Offline</span>
+          </div>
+        </header>
+
+        <div class="body">
+          <form class="uploader" id="uploadForm" autocomplete="off">
+            <label class="sr" for="file">Upload document</label>
+            <input id="file" name="file" type="file" multiple required />
+            <button id="uploadBtn" type="submit">Upload</button>
+            <div class="doc" id="docName" aria-live="polite">No documents loaded</div>
+          </form>
+
+          <div class="chat" id="chat" role="log" aria-live="polite" aria-relevant="additions">
+            <div class="msg assistant">
+              <div class="bubble">
+                <div class="meta">Assistant</div>
+                <div class="text">Upload one or more documents to start, then type a question below.</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="composer" id="form" autocomplete="off">
+            <label class="sr" for="q">Your question</label>
+            <input
+              id="q"
+              name="q"
+              type="text"
+              placeholder="Ask something about the uploaded document…"
+              spellcheck="true"
+              required
+            />
+            <button id="send" type="submit">Send</button>
+          </form>
+
+          <footer class="foot">
+            <div class="hint">Tip: Keep questions short and specific.</div>
+            <div class="hint">Model: <span class="mono" id="modelName">(from server)</span></div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
